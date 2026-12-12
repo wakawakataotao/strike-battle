@@ -96,6 +96,8 @@
     scheduledAudio: [],
     activeEffectSound: null,
     suppressNextPointerClick: false,
+    effectSoundsUnlocked: false,
+    unlockingSounds: false,
   };
 
   // As in Strike Battle V10, keep scenery and the empty gauge on a static
@@ -556,7 +558,7 @@
       if (!AudioContextClass) return null;
       state.audioContext = new AudioContextClass();
     }
-    if (state.audioContext.state === "suspended") state.audioContext.resume().catch(() => {});
+    if (state.audioContext.state !== "running") state.audioContext.resume().catch(() => {});
     return state.audioContext;
   }
 
@@ -591,6 +593,7 @@
     if (!sound) return;
     stopEffectSound();
     sound.volume = EFFECT_SOUND_VOLUME[kind] || 0.28;
+    sound.muted = false;
     sound.currentTime = 0;
     state.activeEffectSound = sound;
     const playback = sound.play();
@@ -624,6 +627,51 @@
       oscillator.start(when);
       oscillator.stop(when + 0.045);
       state.scheduledAudio.push({ oscillator, gain });
+    }
+  }
+
+  // iOS Safari starts audio only from click / touchend / keydown style gestures;
+  // pointerdown does not count. START and STOP are handled on pointerdown, so Web Audio
+  // and the <audio> elements could stay locked (silent), and a context in the
+  // "interrupted" state was never resumed. Unlock on every gesture that does count,
+  // and re-schedule the beeps if the context only started running after the round began.
+  function unlockAudio() {
+    if (!state.soundOn) return;
+    const audio = initAudio();
+    if (audio && audio.state !== "running") {
+      try {
+        const silent = audio.createBufferSource();
+        silent.buffer = audio.createBuffer(1, 1, 22050);
+        silent.connect(audio.destination);
+        silent.start(0);
+      } catch (_error) {
+        // Ignore: resume() below is the part that matters.
+      }
+      audio.resume().then(() => {
+        if (state.phase === "running") schedulePeakTones();
+      }).catch(() => {});
+    }
+
+    if (!state.effectSoundsUnlocked && !state.unlockingSounds && !state.activeEffectSound) {
+      state.unlockingSounds = true;
+      const sounds = Object.values(effectSounds);
+      Promise.all(sounds.map((sound) => {
+        sound.muted = true;
+        return Promise.resolve(sound.play()).then(() => {
+          if (sound !== state.activeEffectSound) {
+            sound.pause();
+            try {
+              sound.currentTime = 0;
+            } catch (_error) {
+              // Metadata may not be ready yet.
+            }
+          }
+          sound.muted = false;
+        });
+      }))
+        .then(() => { state.effectSoundsUnlocked = true; })
+        .catch(() => { for (const sound of sounds) sound.muted = false; })
+        .finally(() => { state.unlockingSounds = false; });
     }
   }
 
@@ -780,7 +828,10 @@
       clearScheduledAudio();
       stopEffectSound();
     }
-    else if (state.phase === "running") schedulePeakTones();
+    else {
+      unlockAudio();
+      if (state.phase === "running") schedulePeakTones();
+    }
   }
 
   function buildSkinList() {
@@ -874,6 +925,10 @@
     event.preventDefault();
     handlePrimaryAction(getEventTime(event));
   });
+
+  for (const type of ["pointerup", "touchend", "click", "keydown"]) {
+    document.addEventListener(type, unlockAudio, { capture: true, passive: true });
+  }
 
   soundButton.addEventListener("click", toggleSound);
   skinButton.addEventListener("click", () => {
