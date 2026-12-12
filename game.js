@@ -79,6 +79,7 @@
     startedAt: 0,
     cycleMs: 760,
     level: 0,
+    lastRenderedLevel: 0,
     stoppedLevel: 0,
     score: null,
     timedOut: false,
@@ -95,7 +96,6 @@
     scheduledAudio: [],
     activeEffectSound: null,
     suppressNextPointerClick: false,
-    acceptStopAfter: 0,
   };
 
   // As in Strike Battle V10, keep scenery and the empty gauge on a static
@@ -529,6 +529,8 @@
 
     const gaugeMode = state.phase === "result" && !state.timedOut ? "stopped" : "moving";
     const level = state.phase === "result" ? state.stoppedLevel : state.level;
+    state.lastRenderedLevel = level;
+    if (localDebug) canvas.dataset.renderedLevel = level.toFixed(8);
     drawGauge(level, gaugeMode);
 
     drawFire(now);
@@ -636,8 +638,9 @@
     state.cycleMs = resolveCycle();
     initAudio();
     state.startedAt = performance.now();
-    state.acceptStopAfter = state.startedAt + 70;
     state.level = 0;
+    state.lastRenderedLevel = 0;
+    if (localDebug) delete canvas.dataset.stopRequestedLevel;
     state.stoppedLevel = 0;
     state.score = null;
     state.timedOut = false;
@@ -679,7 +682,7 @@
     state.frame = requestAnimationFrame(gameLoop);
   }
 
-  function finishRound(timestamp, timedOut = false) {
+  function finishRound(timestamp, timedOut = false, frozenLevel = null) {
     if (state.phase !== "running") return;
     timedOut = timedOut || timestamp - state.startedAt >= ROUND_LIMIT_MS;
     cancelAnimationFrame(state.frame);
@@ -688,7 +691,11 @@
 
     const stopAt = clamp(timestamp, state.startedAt, state.startedAt + ROUND_LIMIT_MS);
     const elapsed = stopAt - state.startedAt;
-    state.stoppedLevel = timedOut ? 0 : gaugeAt(elapsed, state.cycleMs);
+    state.stoppedLevel = timedOut
+      ? 0
+      : Number.isFinite(frozenLevel)
+        ? clamp(frozenLevel, 0, 1)
+        : gaugeAt(elapsed, state.cycleMs);
     state.level = state.stoppedLevel;
     state.score = timedOut ? 0 : scoreForLevel(state.stoppedLevel);
     state.timedOut = timedOut;
@@ -750,8 +757,10 @@
 
   function handlePrimaryAction(timestamp = performance.now()) {
     if (state.phase === "running") {
-      if (timestamp < state.acceptStopAfter) return;
-      finishRound(timestamp, timestamp - state.startedAt >= ROUND_LIMIT_MS);
+      const timedOut = timestamp - state.startedAt >= ROUND_LIMIT_MS;
+      const visibleLevel = state.lastRenderedLevel;
+      if (localDebug) canvas.dataset.stopRequestedLevel = visibleLevel.toFixed(8);
+      finishRound(timestamp, timedOut, visibleLevel);
     } else {
       startRound();
     }
@@ -963,6 +972,8 @@
       snapshot: () => ({
         phase: state.phase,
         level: state.level,
+        lastRenderedLevel: state.lastRenderedLevel,
+        stoppedLevel: state.stoppedLevel,
         score: state.score,
         cycleMs: state.cycleMs,
       }),
