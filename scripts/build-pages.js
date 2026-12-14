@@ -8,12 +8,12 @@ const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&
 const line = (label, value) => value ? `<li>${escape(label)}：${escape(value)}</li>` : '';
 const previewMeta = config.preview ? `<meta name="robots" content="${escape(config.previewRobots)}">` : '';
 const nav = [
-  ['/about', 'ゲームについて'], ['/how-to-play', '遊び方'], ['/terms', '利用規約'],
+  ['/about', 'ゲームについて'], ['/terms', '利用規約'],
   ['/privacy', 'プライバシーポリシー'], ['/contact', 'お問い合わせ']
 ];
 function footer() {
   return `<footer class="site-footer"><div class="site-footer__inner">
-    <a class="site-footer__brand" href="/" aria-label="${escape(config.serviceName)} のゲーム画面へ">GAUGE <span>BATTLE</span></a>
+    <a class="site-footer__brand" href="/" aria-label="${escape(config.serviceName)} のゲーム画面へ"><img src="/assets/footer-brand-reference.png" alt="" width="2172" height="724" loading="lazy" decoding="async"></a>
     <p class="site-footer__tagline">Master your timing. Unleash your power.</p>
     <nav class="site-footer__nav" aria-label="サイト案内">${nav.map(([url, label]) => `<a href="${url}">${label}</a>`).join('')}</nav>
     <div class="site-footer__cookie-slot" id="cookie-settings-slot"></div>
@@ -37,7 +37,7 @@ const pages = {
       <h2>ゲームの特徴</h2><ul><li>シンプルで直感的な操作</li><li>反射神経とタイミングを競うゲームシステム</li><li>迫力のあるアニメーションとエフェクト</li><li>スマートフォン・PC対応</li><li>ダウンロード不要</li><li>基本プレイ無料</li></ul>
       <p>GAUGE BATTLEは独立したゲームサービスです。明示されている場合を除き、第三者の企業、作品、ゲームおよびブランドとの公式な提携関係を有するものではありません。</p>
       <h2>サービス運営</h2><p>GAUGE BATTLEは、快適なゲーム体験を提供するため、継続的なサービスの改善およびコンテンツの充実に取り組んでいます。</p>
-      <p>本サービスは、広告配信、スポンサーシップおよびその他の事業活動を通じて運営されています。</p>${playButton}`
+      <p>本サービスは、広告配信、スポンサーシップおよびその他の事業活動を通じて運営されています。</p><p><a href="/how-to-play">遊び方を見る</a></p>${playButton}`
   },
   'how-to-play': {
     title: '遊び方 | GAUGE BATTLE',
