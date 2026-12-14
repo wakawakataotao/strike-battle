@@ -6,6 +6,7 @@ const config = require('../site.config.js');
 const root = path.resolve(__dirname, '..');
 const warnings = [];
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+if (config.preview === true) warnings.push('プレビュー設定が true のままです。');
 
 for (const [name, value] of [
   ['運営者名', config.operatorName], ['メールアドレス', config.contactEmail],
@@ -42,12 +43,6 @@ for (const source of resources) {
 }
 const declaredHosts = new Set(config.services.flatMap((service) => service.hosts || []));
 for (const host of external) if (!declaredHosts.has(host)) warnings.push(`ポリシーにない外部通信先: ${host}`);
-
-const vercel = JSON.parse(read('vercel.json'));
-if (JSON.stringify(vercel.headers || []).includes('noindex')) warnings.push('プレビュー用 noindex ヘッダーが残っています。');
-if (fs.existsSync(path.join(root, 'dist', 'about', 'index.html')) && read('dist/about/index.html').includes('name="robots" content="noindex')) {
-  warnings.push('プレビュー用 noindex メタタグが残っています。');
-}
 
 if (warnings.length) {
   for (const warning of warnings) console.warn(`公開前警告: ${warning}`);

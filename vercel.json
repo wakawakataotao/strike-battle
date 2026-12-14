@@ -1,9 +1,6 @@
 {
   "buildCommand": "node scripts/build-pages.js",
   "outputDirectory": "dist",
-  "headers": [
-    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
-  ],
   "rewrites": [
     { "source": "/about", "destination": "/about/index.html" },
     { "source": "/about/", "destination": "/about/index.html" },

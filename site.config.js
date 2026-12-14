@@ -3,12 +3,14 @@
 module.exports = {
   serviceName: 'GAUGE BATTLE',
   officialDomain: 'https://gauge-battle.vercel.app',
+  preview: true,
+  previewRobots: 'noindex, nofollow',
   operatorName: 'GAUGE BATTLE 運営事務局',
   disclosure: '運営者の氏名・住所は、お問い合わせいただいた場合、遅滞なく回答します。',
-  contactEmail: '',
+  contactEmail: 'gaugebattle@gmail.com',
   copyright: '© 2026 GAUGE BATTLE. All rights reserved.',
-  terms: { effectiveDate: '', revisedDate: '' },
-  privacy: { effectiveDate: '', revisedDate: '' },
+  terms: { effectiveDate: '2026年12月15日', revisedDate: '2026年12月15日' },
+  privacy: { effectiveDate: '2026年12月15日', revisedDate: '2026年12月15日' },
   services: [
     {
       id: 'hosting',

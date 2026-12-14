@@ -6,6 +6,7 @@ const root = path.resolve(__dirname, '..');
 const out = path.join(root, 'dist');
 const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const line = (label, value) => value ? `<li>${escape(label)}：${escape(value)}</li>` : '';
+const previewMeta = config.preview ? `<meta name="robots" content="${escape(config.previewRobots)}">` : '';
 const nav = [
   ['/about', 'ゲームについて'], ['/how-to-play', '遊び方'], ['/terms', '利用規約'],
   ['/privacy', 'プライバシーポリシー'], ['/contact', 'お問い合わせ']
@@ -36,7 +37,7 @@ const pages = {
       <h2>ゲームの特徴</h2><ul><li>シンプルで直感的な操作</li><li>反射神経とタイミングを競うゲームシステム</li><li>迫力のあるアニメーションとエフェクト</li><li>スマートフォン・PC対応</li><li>ダウンロード不要</li><li>基本プレイ無料</li></ul>
       <p>GAUGE BATTLEは独立したゲームサービスです。明示されている場合を除き、第三者の企業、作品、ゲームおよびブランドとの公式な提携関係を有するものではありません。</p>
       <h2>サービス運営</h2><p>GAUGE BATTLEは、快適なゲーム体験を提供するため、継続的なサービスの改善およびコンテンツの充実に取り組んでいます。</p>
-      <p>本サービスは、広告配信、スポンサーシップおよびその他の事業活動を通じて運営されています。</p>${playButton}${homeButton}`
+      <p>本サービスは、広告配信、スポンサーシップおよびその他の事業活動を通じて運営されています。</p>${playButton}`
   },
   'how-to-play': {
     title: '遊び方 | GAUGE BATTLE',
@@ -48,7 +49,7 @@ const pages = {
       <h2><span class="step-number">STEP 04</span> — PERFECT</h2><p>表示スコアが98以上でPERFECT。龍の力を解き放ちましょう。内部のゲージ値を四捨五入して判定するため、実際の境界は約97.5%です。ゲージ値が約99.5%以上なら、特別な青い炎になります。</p>
       <h2>ルールとレベル</h2><p>制限時間はすべてのレベルで3秒。時間切れは0%（MISS）です。速度はLv.1からLv.5まであり、Lv.1が最も遅く、Lv.5が最も速くなります。ランダム設定も選べます。</p>
       <h2>上達のコツ</h2><ul><li>ゲージの動きをよく観察する</li><li>タイミングを一定に保つ</li><li>繰り返し挑戦して自分の記録を更新する</li></ul>
-      <h2>プレイ記録</h2><p>PERFECT回数、成功率、最高連続は、利用者のブラウザ内（localStorage）に保存されます。ブラウザのデータを消去すると記録は失われます。</p>${playButton}${homeButton}`
+      <h2>プレイ記録</h2><p>PERFECT回数、成功率、最高連続は、利用者のブラウザ内（localStorage）に保存されます。ブラウザのデータを消去すると記録は失われます。</p>${playButton}`
   },
   terms: {
     title: '利用規約 | GAUGE BATTLE',
@@ -76,7 +77,7 @@ const pages = {
     description: 'GAUGE BATTLEにおける利用者情報、広告、アクセス解析、外部送信、個人情報の取扱いについて説明します。',
     body: `<h1>GAUGE BATTLE プライバシーポリシー</h1><p>GAUGE BATTLE（以下「本サービス」）は、利用者のプライバシーを尊重し、個人情報その他の利用者情報を適切に取り扱います。</p>
       <h2>1. 取得する情報</h2><p>本サービスでは、利用する機能およびサービスに応じて、以下の情報を取得します。</p><ul><li>IPアドレス</li><li>ブラウザ、OSおよび端末に関する情報</li><li>アクセス日時、閲覧履歴および利用状況</li><li>ゲームのプレイ記録（PERFECT回数、成功率、最高連続）およびサウンド設定。これらは利用者のブラウザ内（localStorage）に保存され、運営者のサーバーには送信されません</li><li>ゲームのプレイ回数、プレイ時間、PERFECT達成率などの利用状況（アクセス解析による）</li><li>Cookieおよびその他の識別情報</li><li>広告の表示および利用状況に関する情報</li><li>お問い合わせ時に利用者が提供した氏名、メールアドレスおよびその他の情報</li><li>アカウント機能・ランキング機能を提供する場合：登録情報、ゲームのスコア</li></ul><p>本サービスは、サービス運営に関係のない個人の機微な情報を取得しません。</p>
-      <h2>2. 情報の利用目的</h2><ul><li>本サービスの提供、維持および改善</li><li>ゲーム体験の最適化</li><li>利用状況の分析、統計情報の作成</li><li>広告の配信、最適化および効果測定（広告サービスが有効な場合）</li><li>提携企業・広告主・スポンサーへの、利用者個人を識別できない統計情報（利用者数、地域、利用状況等）の提供</li><li>不正利用の防止およびセキュリティの確保</li><li>お問い合わせへの対応</li><li>法令および利用規約に基づく対応</li></ul><p>運営者は、利用者の個人情報を販売しません。提携企業等に提供する情報は、個人を識別できない集計データに限ります。</p>
+      <h2>2. 情報の利用目的</h2><ul><li>本サービスの提供、維持および改善</li><li>ゲーム体験の最適化</li><li>利用状況の分析、統計情報の作成</li><li>広告の配信、最適化および効果測定</li><li>提携企業・広告主・スポンサーへの、利用者個人を識別できない統計情報（利用者数、地域、利用状況等）の提供</li><li>不正利用の防止およびセキュリティの確保</li><li>お問い合わせへの対応</li><li>法令および利用規約に基づく対応</li></ul><p>運営者は、利用者の個人情報を販売しません。提携企業等に提供する情報は、個人を識別できない集計データに限ります。</p>
       <h2>3. Cookieおよびローカルストレージ</h2><ul><li>本サービスは、ゲームの設定およびプレイ記録の保存のためにlocalStorageを使用します（保存先は利用者のブラウザ内のみ）</li><li>広告・アクセス解析サービスは、Cookie等を使用します</li><li>利用者は、ブラウザの設定によりCookieの利用を制限または無効化することができます。ただし、一部の機能が正常に動作しなくなる場合があります</li><li>ブラウザのデータを消去すると、ゲームの記録が失われます</li></ul>
       <h2>4. 広告配信について</h2><p>本サービスは、${escape(config.services.find((s) => s.id === 'advertising').name)}等の第三者配信広告サービスを利用して広告を配信します。サービス名、利用目的、取得される情報、送信先は第6項の表をご覧ください。</p><p>Googleおよび第三者の広告配信事業者は、Cookie等を使用し、利用者の本サービスや他のウェブサイトへのアクセス情報に基づき広告を配信する場合があります。</p><ul><li><a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Googleの広告設定</a>からパーソナライズ広告を管理または無効化できます</li><li><a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">Googleによる情報の利用</a></li><li><a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer">第三者配信事業者によるパーソナライズ広告の管理</a></li></ul>
       <h2>5. アクセス解析について</h2><p>本サービスでは、サービスの改善および利用状況の把握を目的として、${escape(config.services.find((s) => s.id === 'analytics').name)}等のアクセス解析サービスを利用します。これらのサービスはCookie等を利用して、アクセス情報および利用状況に関する情報を収集します。サービス名、取得項目、利用目的、送信先は第6項の表をご覧ください。</p><ul><li><a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Googleプライバシーポリシー</a></li><li><a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener noreferrer">Google Analyticsオプトアウト</a></li></ul>
@@ -101,20 +102,24 @@ const pages = {
   }
 };
 function documentFor(slug, page) {
-  return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#04152a"><meta name="robots" content="noindex, nofollow"><title>${escape(page.title)}</title><meta name="description" content="${escape(page.description)}"><link rel="canonical" href="${escape(config.officialDomain)}/${slug}"><link rel="stylesheet" href="/site-pages.css"></head><body class="info-page"><header class="info-header"><a href="/">← ${escape(config.serviceName)} に戻る</a></header><main class="info-main">${page.body}</main>${footer()}</body></html>`;
+  return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#04152a">${previewMeta}<title>${escape(page.title)}</title><meta name="description" content="${escape(page.description)}"><link rel="canonical" href="${escape(config.officialDomain)}/${slug}"><link rel="stylesheet" href="/site-pages.css"></head><body class="info-page"><header class="info-header"><a href="/">← ${escape(config.serviceName)} に戻る</a></header><main class="info-main">${page.body}</main>${footer()}</body></html>`;
 }
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 for (const filename of ['game.js', 'styles.css', 'site-pages.css']) fs.copyFileSync(path.join(root, filename), path.join(out, filename));
 fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true });
+for (const filename of fs.readdirSync(root).filter((name) => ['ads.txt', 'robots.txt', 'sitemap.xml'].includes(name) || /^favicon(?:[-.].*)?$/i.test(name))) {
+  const source = path.join(root, filename);
+  if (fs.statSync(source).isFile()) fs.copyFileSync(source, path.join(out, filename));
+}
 const game = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 if (!game.includes('<!-- SITE_FOOTER -->')) throw new Error('Game footer marker missing');
 fs.writeFileSync(path.join(out, 'index.html'), game
-  .replace('<meta name="theme-color" content="#04152a">', '<meta name="theme-color" content="#04152a">\n    <meta name="robots" content="noindex, nofollow">')
+  .replace('<meta name="theme-color" content="#04152a">', (match) => match + (previewMeta ? `\n    ${previewMeta}` : ''))
   .replace('<!-- SITE_FOOTER -->', footer()));
 for (const [slug, page] of Object.entries(pages)) {
   const target = path.join(out, slug);
   fs.mkdirSync(target, { recursive: true });
   fs.writeFileSync(path.join(target, 'index.html'), documentFor(slug, page));
 }
-console.log('Built game and five informational pages in dist/ (preview: noindex).');
+console.log(`Built game and five informational pages in dist/ (preview: ${config.preview}).`);
