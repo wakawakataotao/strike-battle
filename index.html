@@ -10,7 +10,7 @@
     <link rel="preload" href="assets/emerald-dragon.png" as="image" fetchpriority="high">
     <link rel="preload" href="assets/fire-warm-01.png" as="image">
     <link rel="preload" href="assets/fire-blue-05.png" as="image">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261217-how-to-play-1">
     <link rel="stylesheet" href="site-pages.css">
   </head>
   <body>
@@ -22,10 +22,13 @@
               お使いのブラウザはキャンバス表示に対応していません。
             </canvas>
 
-            <button class="hud-button skin-button" id="skinButton" type="button" aria-expanded="false" aria-controls="skinPanel">
-              <span class="skin-gem" aria-hidden="true"></span>
-              <span><small>SKIN</small><strong>01</strong></span>
-            </button>
+            <div class="hud-left-controls">
+              <button class="hud-button skin-button" id="skinButton" type="button" aria-expanded="false" aria-controls="skinPanel">
+                <span class="skin-gem" aria-hidden="true"></span>
+                <span><small>SKIN</small><strong>01</strong></span>
+              </button>
+              <button class="how-to-button" id="howToButton" type="button" aria-haspopup="dialog" aria-controls="howToDialog" title="プレイ前・プレイ後に確認できます" disabled><span aria-hidden="true">?</span> 遊び方</button>
+            </div>
 
             <button class="hud-button sound-button" id="soundButton" type="button" aria-pressed="true">
               <span class="sound-icon" aria-hidden="true">♪</span>
@@ -101,11 +104,31 @@
       </section>
     </main>
 
+    <dialog class="how-to-dialog" id="howToDialog" aria-labelledby="howToTitle" aria-describedby="howToIntro">
+      <button class="how-to-close" id="closeHowTo" type="button" aria-label="遊び方を閉じる" autofocus>×</button>
+      <p class="how-to-eyebrow">GAUGE BATTLE</p>
+      <h2 id="howToTitle">HOW TO PLAY</h2>
+      <p class="how-to-intro" id="howToIntro">タイミングを見極めて、最高スコアを狙おう。</p>
+      <div class="how-to-visual" aria-hidden="true">
+        <div class="how-to-meter-labels"><span>GAUGE</span><strong>MAX</strong></div>
+        <div class="how-to-meter"><span class="how-to-meter-fill"></span><span class="how-to-meter-target"></span></div>
+        <p>MAX付近で STOP</p>
+      </div>
+      <ol class="how-to-steps">
+        <li><span>01</span><div><strong>STARTを押す</strong><small>ゲージが一定の速さで上下に動きます。</small></div></li>
+        <li><span>02</span><div><strong>ゲージの動きを見る</strong><small>最大値に近づくタイミングを見極めます。</small></div></li>
+        <li><span>03</span><div><strong>MAX付近で止める</strong><small>STOPをタップ・クリック。Space・Enterでも操作できます。</small></div></li>
+        <li><span>04</span><div><strong>98%以上でPERFECT</strong><small>龍の炎を解き放ちましょう。</small></div></li>
+      </ol>
+      <p class="how-to-rules">制限時間は3秒。時間切れは0%（MISS）です。<br>スコアは四捨五入して判定します（PERFECTの境界は約97.5%）。</p>
+      <button class="how-to-return" id="returnFromHowTo" type="button">ゲームに戻る</button>
+    </dialog>
+
     <!-- SITE_FOOTER -->
 
     <p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
     <audio id="warmFireSound" preload="auto" src="assets/fire-warm-dragon-breath.wav?v=raw-cut-20261212" hidden></audio>
     <audio id="blueFireSound" preload="auto" src="assets/fire-blue-dragon-breath.wav?v=raw-cut-20261212" hidden></audio>
-    <script src="game.js?v=20261213-audio-unlock-1"></script>
+    <script src="game.js?v=20261217-how-to-play-1"></script>
   </body>
 </html>

@@ -68,6 +68,10 @@
   const skinPanel = document.querySelector("#skinPanel");
   const closeSkin = document.querySelector("#closeSkin");
   const skinList = document.querySelector("#skinList");
+  const howToButton = document.querySelector("#howToButton");
+  const howToDialog = document.querySelector("#howToDialog");
+  const closeHowTo = document.querySelector("#closeHowTo");
+  const returnFromHowTo = document.querySelector("#returnFromHowTo");
   const statusEyebrow = document.querySelector("#statusEyebrow");
   const statusText = document.querySelector("#statusText");
   const liveStatus = document.querySelector("#liveStatus");
@@ -696,6 +700,7 @@
     state.lastCountdown = 3;
 
     stage.dataset.phase = "running";
+    howToButton.disabled = true;
     statusEyebrow.textContent = "TIMING CHALLENGE";
     statusText.textContent = "RUNNING";
     countdown.textContent = "3";
@@ -764,6 +769,7 @@
     updateStatsUI();
 
     stage.dataset.phase = success ? "perfect" : "result";
+    howToButton.disabled = false;
     countdown.textContent = timedOut ? "0" : String(clamp(3 - Math.floor(elapsed / 1000), 1, 3));
     currentScore.innerHTML = success ? "PERFECT" : `${state.score}<small>%</small>`;
     actionButton.textContent = "RETRY";
@@ -804,6 +810,7 @@
   }
 
   function handlePrimaryAction(timestamp = performance.now()) {
+    if (howToDialog.open) return;
     if (state.phase === "running") {
       const timedOut = timestamp - state.startedAt >= ROUND_LIMIT_MS;
       const visibleLevel = state.lastRenderedLevel;
@@ -895,6 +902,19 @@
     liveStatus.textContent = "プレイ記録をリセットしました。";
   }
 
+  function openHowTo() {
+    if (state.phase === "running" || state.phase === "loading" || state.phase === "error" || howToDialog.open) return;
+    closeSkinPanel();
+    // Native modal dialog makes the background inert and contains keyboard focus.
+    // No animation loop, score or round timing is changed by opening this help.
+    howToDialog.showModal();
+  }
+
+  howToButton.addEventListener("click", openHowTo);
+  closeHowTo.addEventListener("click", () => howToDialog.close());
+  returnFromHowTo.addEventListener("click", () => howToDialog.close());
+  howToDialog.addEventListener("close", () => howToButton.focus({ preventScroll: true }));
+
   actionButton.addEventListener("pointerdown", (event) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
     event.preventDefault();
@@ -919,6 +939,7 @@
   });
 
   document.addEventListener("keydown", (event) => {
+    if (howToDialog.open) return;
     if (event.repeat || (event.code !== "Space" && event.code !== "Enter")) return;
     const target = event.target;
     if (target instanceof HTMLSelectElement || target instanceof HTMLButtonElement) return;
@@ -956,6 +977,7 @@
       state.phase = "ready";
       state.level = 0;
       stage.dataset.phase = "ready";
+      howToButton.disabled = false;
       actionButton.textContent = "START";
       actionButton.classList.remove("is-running");
       speedSelect.disabled = false;
@@ -998,6 +1020,7 @@
       state.phase = "ready";
       stage.dataset.phase = "ready";
       actionButton.disabled = false;
+      howToButton.disabled = false;
       actionButton.textContent = "START";
       render();
       liveStatus.textContent = "ゲームの準備ができました。";
