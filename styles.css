@@ -504,7 +504,7 @@ html:has(.how-to-dialog[open]) { overflow: hidden; }
 .game-title { display: grid; grid-template-columns: minmax(0, 1fr); }
 .game-title__measure, .game-title__lockup { grid-area: 1 / 1; min-width: 0; }
 .game-title__measure { visibility: hidden; pointer-events: none; }
-.game-title__lockup { align-self: end; container-type: inline-size; }
+.game-title__lockup { align-self: center; display: flex; flex-direction: column; gap: 8px; container-type: inline-size; }
 .game-title .game-title__wordmark {
   position: relative;
   width: 100%;
@@ -523,7 +523,7 @@ html:has(.how-to-dialog[open]) { overflow: hidden; }
   top: -132.576%;
 }
 .game-title .game-title__lockup p {
-  margin: 4px 0 0;
+  margin: 0;
   padding-left: 2.5cqw;
   color: #98afc5;
   font-size: min(.95rem, 4.3cqw);
