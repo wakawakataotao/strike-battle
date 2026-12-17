@@ -504,7 +504,7 @@ html:has(.how-to-dialog[open]) { overflow: hidden; }
 .game-title { display: grid; grid-template-columns: minmax(0, 1fr); }
 .game-title__measure, .game-title__lockup { grid-area: 1 / 1; min-width: 0; }
 .game-title__measure { visibility: hidden; pointer-events: none; }
-.game-title__lockup { align-self: center; display: flex; flex-direction: column; gap: 8px; container-type: inline-size; }
+.game-title__lockup { align-self: center; justify-self: start; display: flex; flex-direction: column; gap: 8px; width: 104%; container-type: inline-size; }
 .game-title .game-title__wordmark {
   position: relative;
   width: 100%;
@@ -649,7 +649,8 @@ html:has(.how-to-dialog[open]) { overflow: hidden; }
   .game-shell { place-items: start center; padding: 12px; }
   .game-layout { max-width: 680px; grid-template-columns: 1fr; gap: 18px; }
   .control-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; padding: 20px; }
-  .game-title { grid-column: 1; }
+  .game-title { grid-column: 1; align-self: center; }
+  .game-title__measure { display: none; }
   .score-card { grid-column: 2; margin-top: 0; align-self: start; }
   .stats, .settings, .thresholds, .control-note { grid-column: 1 / -1; margin-top: 0; }
   .game-title__measure-heading { font-size: 3.1rem; }
