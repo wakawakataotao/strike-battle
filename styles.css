@@ -504,7 +504,7 @@ html:has(.how-to-dialog[open]) { overflow: hidden; }
 .game-title { display: grid; grid-template-columns: minmax(0, 1fr); }
 .game-title__measure, .game-title__lockup { grid-area: 1 / 1; min-width: 0; }
 .game-title__measure { visibility: hidden; pointer-events: none; }
-.game-title__lockup { align-self: center; justify-self: start; display: flex; flex-direction: column; gap: 8px; width: 104%; container-type: inline-size; }
+.game-title__lockup { align-self: center; justify-self: center; display: flex; flex-direction: column; gap: 8px; width: 108%; container-type: inline-size; }
 .game-title .game-title__wordmark {
   position: relative;
   width: 100%;
