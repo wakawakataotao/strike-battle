@@ -10,7 +10,7 @@
     <link rel="preload" href="assets/emerald-dragon.png" as="image" fetchpriority="high">
     <link rel="preload" href="assets/fire-warm-01.png" as="image">
     <link rel="preload" href="assets/fire-blue-05.png" as="image">
-    <link rel="stylesheet" href="styles.css?v=20261217-how-to-play-1">
+    <link rel="stylesheet" href="styles.css?v=20261218-panel-title-1">
     <link rel="stylesheet" href="site-pages.css">
   </head>
   <body>
@@ -63,8 +63,14 @@
 
         <aside class="control-panel" aria-label="ゲーム情報と設定">
           <header class="game-title">
-            <h1>GAUGE<br>BATTLE</h1>
-            <p>黄色のゲージを頂点で止め、龍の炎を解き放て。</p>
+            <div class="game-title__measure" aria-hidden="true">
+              <div class="game-title__measure-heading">GAUGE<br>BATTLE</div>
+              <p>黄色のゲージを頂点で止め、龍の炎を解き放て。</p>
+            </div>
+            <div class="game-title__lockup">
+              <h1 class="game-title__wordmark"><img src="assets/footer-brand-reference.png" alt="GAUGE BATTLE" width="2172" height="724" decoding="async"></h1>
+              <p>黄色のゲージを頂点で止め、龍の炎を解き放て。</p>
+            </div>
           </header>
 
           <section class="score-card" aria-label="今回のスコア">

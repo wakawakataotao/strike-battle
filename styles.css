@@ -482,7 +482,7 @@ html:has(.how-to-dialog[open]) { overflow: hidden; }
   letter-spacing: .22em;
 }
 
-.game-title h1 {
+.game-title__measure-heading {
   margin: 7px 0 10px;
   color: #fff;
   font-size: clamp(2.3rem, 5vw, 4.1rem);
@@ -498,6 +498,37 @@ html:has(.how-to-dialog[open]) { overflow: hidden; }
   color: #98afc5;
   font-size: .88rem;
   line-height: 1.65;
+}
+
+/* Keep the original title's layout footprint so score/settings never move. */
+.game-title { display: grid; grid-template-columns: minmax(0, 1fr); }
+.game-title__measure, .game-title__lockup { grid-area: 1 / 1; min-width: 0; }
+.game-title__measure { visibility: hidden; pointer-events: none; }
+.game-title__lockup { align-self: end; container-type: inline-size; }
+.game-title .game-title__wordmark {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 800 / 132;
+  margin: 0;
+  overflow: hidden;
+  /* Reuse the footer's original pixels and crop, without upscaling or redrawing. */
+  mix-blend-mode: lighten;
+}
+.game-title__wordmark img {
+  position: absolute;
+  width: 271.5%;
+  max-width: none;
+  height: auto;
+  left: -87.5%;
+  top: -132.576%;
+}
+.game-title .game-title__lockup p {
+  margin: 4px 0 0;
+  padding-left: 2.5cqw;
+  color: #98afc5;
+  font-size: min(.95rem, 4.3cqw);
+  line-height: 1.5;
+  white-space: nowrap;
 }
 
 .score-card {
@@ -621,7 +652,7 @@ html:has(.how-to-dialog[open]) { overflow: hidden; }
   .game-title { grid-column: 1; }
   .score-card { grid-column: 2; margin-top: 0; align-self: start; }
   .stats, .settings, .thresholds, .control-note { grid-column: 1 / -1; margin-top: 0; }
-  .game-title h1 { font-size: 3.1rem; }
+  .game-title__measure-heading { font-size: 3.1rem; }
 }
 
 @media (min-width: 901px) {
@@ -634,7 +665,7 @@ html:has(.how-to-dialog[open]) { overflow: hidden; }
 @media (min-width: 901px) and (max-height: 800px) {
   .game-shell { padding: 8px 16px; }
   .control-panel { padding: 20px; }
-  .game-title h1 { margin: 5px 0 8px; font-size: 3rem; }
+  .game-title__measure-heading { margin: 5px 0 8px; font-size: 3rem; }
   .game-title p { font-size: .82rem; line-height: 1.45; }
   .score-card { margin-top: 14px; padding: 11px; }
   .score-card > strong { font-size: 3rem; }
