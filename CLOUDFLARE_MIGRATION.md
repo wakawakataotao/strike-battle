@@ -32,7 +32,9 @@ Official docs: https://developers.cloudflare.com/pages/get-started/git-integrati
 - The existing AdSense ad unit does not create accidental clicks or break layout. Ad delivery requires separate AdSense approval and should not be assumed just because markup loads.
 - `localStorage` records do **not** automatically transfer between Vercel and Cloudflare/custom domain due to browser origin isolation. Plan a user notice, if important.
 - In the draft, `site.config.js` sets `preview: true` (so search engines receive `noindex`). Keep it enabled while testing.
-- `site.config.js` still declares Vercel hosting and an uninstalled Google Analytics service: update the actual privacy disclosures and the release checker based on real Cloudflare deployment and analytics configuration before public launch.
+- The migration draft discloses Cloudflare Pages hosting and does not claim Google Analytics is installed. Compare these disclosures with actual network requests and the deployed Cloudflare settings before public launch.
+- `ads.txt`, `robots.txt`, and `sitemap.xml` are not in this branch. The build copies them if added; confirm their contents and the final domain before public launch.
+- `officialDomain` still points to the existing Vercel domain. This preserves the current canonical setting while the new domain's ownership and destination remain unverified; update it only during the separate public-launch review.
 - Verify operator/contact details and consent requirements before displaying live AdSense ads.
 
 ## Public launch (not performed by this branch)
