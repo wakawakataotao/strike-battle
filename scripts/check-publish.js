@@ -35,7 +35,10 @@ const addUrl = (url) => {
 };
 for (const source of resources) {
   for (const match of source.matchAll(/<(?:script|img|audio|video|source|iframe)\b[^>]*\bsrc=["']([^"']+)["']/gi)) addUrl(match[1]);
-  for (const match of source.matchAll(/<link\b[^>]*\bhref=["']([^"']+)["']/gi)) addUrl(match[1]);
+  for (const match of source.matchAll(/<link\b([^>]*)\bhref=["']([^"']+)["']/gi)) {
+    // Canonical URLs identify a page; browsers do not fetch them automatically.
+    if (!/\brel=["']canonical["']/i.test(match[1])) addUrl(match[2]);
+  }
   for (const match of source.matchAll(/(?:@import|url\()\s*["']?(https?:\/\/[^\s"')]+)/gi)) addUrl(match[1]);
   for (const match of source.matchAll(/(?:fetch|sendBeacon|open|WebSocket|EventSource|importScripts)\s*\(\s*["'`](https?:\/\/[^"'`]+)/g)) addUrl(match[1]);
   // Also catch hard-coded network URLs in application JS, even if constructed later.

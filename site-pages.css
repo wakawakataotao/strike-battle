@@ -2,6 +2,7 @@
 .bottom-ad {
   box-sizing: border-box;
   width: 100%;
+  overflow-x: clip;
   padding: 150px 20px 48px;
   background: #0c101d;
 }
