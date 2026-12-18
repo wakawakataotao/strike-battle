@@ -72,8 +72,8 @@ const source = fs.readFileSync(path.join(__dirname, '..', 'game.js'), 'utf8');
 const entry = '  init();\n})();';
 assert.ok(source.includes(entry), 'Test bootstrap must match game entry point');
 vm.runInNewContext(source.replace(entry,
-  '  window.testGame = { state, openHowTo, startRound, handlePrimaryAction, gameLoop, scoreForLevel };\n})();'), context);
-const { state, openHowTo, startRound, handlePrimaryAction, gameLoop, scoreForLevel } = window.testGame;
+  '  window.testGame = { state, openHowTo, startRound, handlePrimaryAction, gameLoop, scoreForLevel, loadImage };\n})();'), context);
+const { state, openHowTo, startRound, handlePrimaryAction, gameLoop, scoreForLevel, loadImage } = window.testGame;
 const help = getElement('#howToButton');
 const dialog = getElement('#howToDialog');
 const action = getElement('#actionButton');
@@ -142,4 +142,14 @@ document.hidden = true;
 document.dispatch('visibilitychange');
 assert.equal(state.phase, 'ready');
 assert.equal(help.disabled, false, 'Help returns when interrupted round is reset');
-console.log(`PASS: modal guards, close/focus return, ${stopCases} STOP cases across all speeds, PERFECT effects, timeout and hidden-tab recovery.`);
+// An image whose optional decode() never resolves must not hold the game in LOADING.
+context.Image = class {
+  set src(value) { this.url = value; queueMicrotask(() => this.onload()); }
+  decode() { return new Promise(() => {}); }
+};
+let loadedImage = null;
+loadImage('/image-with-stalled-decode.png').then((image) => { loadedImage = image; });
+setImmediate(() => {
+  assert.equal(loadedImage.url, '/image-with-stalled-decode.png');
+  console.log(`PASS: image load with stalled decode, modal guards, close/focus return, ${stopCases} STOP cases across all speeds, PERFECT effects, timeout and hidden-tab recovery.`);
+});
