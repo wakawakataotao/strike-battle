@@ -172,9 +172,24 @@
     return new Promise((resolve, reject) => {
       const image = new Image();
       image.decoding = "async";
-      // onload guarantees a drawable image. Waiting for decode() can leave
-      // initialization in LOADING if decoding stalls after rapid navigation.
-      image.onload = () => resolve(image);
+      image.onload = async () => {
+        // Normally wait for the first frame to be drawable. A stalled decode()
+        // must not leave the game in LOADING after rapid navigation.
+        let timeoutId;
+        try {
+          if (image.decode) {
+            await Promise.race([
+              image.decode(),
+              new Promise((done) => { timeoutId = setTimeout(done, 1500); }),
+            ]);
+          }
+        } catch (_error) {
+          // onload already succeeded; a decode rejection is not a load error.
+        } finally {
+          clearTimeout(timeoutId);
+        }
+        resolve(image);
+      };
       image.onerror = () => reject(new Error(`画像を読み込めませんでした: ${url}`));
       image.src = url;
     });

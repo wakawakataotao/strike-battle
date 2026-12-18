@@ -147,6 +147,8 @@ context.Image = class {
   set src(value) { this.url = value; queueMicrotask(() => this.onload()); }
   decode() { return new Promise(() => {}); }
 };
+context.setTimeout = (callback) => { queueMicrotask(callback); return 1; };
+context.clearTimeout = () => {};
 let loadedImage = null;
 loadImage('/image-with-stalled-decode.png').then((image) => { loadedImage = image; });
 setImmediate(() => {
