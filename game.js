@@ -172,14 +172,9 @@
     return new Promise((resolve, reject) => {
       const image = new Image();
       image.decoding = "async";
-      image.onload = async () => {
-        try {
-          if (image.decode) await image.decode();
-        } catch (_error) {
-          // onload already guarantees a drawable image.
-        }
-        resolve(image);
-      };
+      // onload guarantees a drawable image. Waiting for decode() can leave
+      // initialization in LOADING if decoding stalls after rapid navigation.
+      image.onload = () => resolve(image);
       image.onerror = () => reject(new Error(`画像を読み込めませんでした: ${url}`));
       image.src = url;
     });

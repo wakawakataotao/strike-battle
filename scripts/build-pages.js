@@ -4,6 +4,7 @@ const path = require('node:path');
 const config = require('../site.config.js');
 const root = path.resolve(__dirname, '..');
 const out = path.join(root, 'dist');
+const siteOrigin = new URL(config.officialDomain).origin;
 const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const line = (label, value) => value ? `<li>${escape(label)}：${escape(value)}</li>` : '';
 const previewMeta = config.preview ? `<meta name="robots" content="${escape(config.previewRobots)}">` : '';
@@ -102,24 +103,28 @@ const pages = {
   }
 };
 function documentFor(slug, page) {
-  return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#04152a">${previewMeta}<title>${escape(page.title)}</title><meta name="description" content="${escape(page.description)}"><link rel="canonical" href="${escape(config.officialDomain)}/${slug}"><link rel="stylesheet" href="/site-pages.css"></head><body class="info-page"><header class="info-header"><a href="/">← ${escape(config.serviceName)} に戻る</a></header><main class="info-main">${page.body}</main>${footer()}</body></html>`;
+  return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#04152a">${previewMeta}<title>${escape(page.title)}</title><meta name="description" content="${escape(page.description)}"><link rel="canonical" href="${escape(siteOrigin)}/${slug}/"><link rel="stylesheet" href="/site-pages.css"></head><body class="info-page"><header class="info-header"><a href="/">← ${escape(config.serviceName)} に戻る</a></header><main class="info-main">${page.body}</main>${footer()}</body></html>`;
 }
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 for (const filename of ['game.js', 'styles.css', 'site-pages.css']) fs.copyFileSync(path.join(root, filename), path.join(out, filename));
 fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true });
-for (const filename of fs.readdirSync(root).filter((name) => ['ads.txt', 'robots.txt', 'sitemap.xml'].includes(name) || /^favicon(?:[-.].*)?$/i.test(name))) {
+for (const filename of fs.readdirSync(root).filter((name) => name === 'ads.txt' || /^favicon(?:[-.].*)?$/i.test(name))) {
   const source = path.join(root, filename);
   if (fs.statSync(source).isFile()) fs.copyFileSync(source, path.join(out, filename));
 }
 const game = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 if (!game.includes('<!-- SITE_FOOTER -->')) throw new Error('Game footer marker missing');
 fs.writeFileSync(path.join(out, 'index.html'), game
-  .replace('<meta name="theme-color" content="#04152a">', (match) => match + (previewMeta ? `\n    ${previewMeta}` : ''))
+  .replace('<meta name="theme-color" content="#04152a">', (match) => `${match}\n    <link rel="canonical" href="${escape(siteOrigin)}/">${previewMeta ? `\n    ${previewMeta}` : ''}`)
   .replace('<!-- SITE_FOOTER -->', footer()));
 for (const [slug, page] of Object.entries(pages)) {
   const target = path.join(out, slug);
   fs.mkdirSync(target, { recursive: true });
   fs.writeFileSync(path.join(target, 'index.html'), documentFor(slug, page));
 }
+// Let crawlers see the preview noindex meta; the sitemap is empty until release.
+fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n${config.preview ? '' : `\nSitemap: ${siteOrigin}/sitemap.xml\n`}`);
+const urls = config.preview ? [] : ['/', ...Object.keys(pages).map((slug) => `/${slug}/`)];
+fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `  <url><loc>${escape(siteOrigin + url)}</loc></url>`).join('\n')}${urls.length ? '\n' : ''}</urlset>\n`);
 console.log(`Built game and five informational pages in dist/ (preview: ${config.preview}).`);

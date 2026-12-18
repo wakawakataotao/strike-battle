@@ -1,8 +1,8 @@
 // Single source for text shown on the site's informational pages.
-// This is a preview draft: fill the empty fields and run check-publish.js before release.
+// Keep preview enabled until the operator approves public indexing.
 module.exports = {
   serviceName: 'GAUGE BATTLE',
-  officialDomain: 'https://gauge-battle.vercel.app',
+  officialDomain: 'https://gauge-battle-migration-test.pages.dev',
   preview: true,
   previewRobots: 'noindex, nofollow',
   operatorName: 'GAUGE BATTLE 運営事務局',
