@@ -1,6 +1,6 @@
 # GAUGE BATTLE — Cloudflare Pages migration checklist
 
-This branch prepares `https://gauge-battle-migration-test.pages.dev/` as the public-test URL. No custom domain is required or connected. Keep `preview: true` until the operator approves public indexing. Do not change the Vercel production project or the `main` branch.
+This branch prepares a new Cloudflare Pages project named `gaugebattle` at `https://gaugebattle.pages.dev/` as the public-test URL. Do not delete the existing `gauge-battle-migration-test` Pages project or the Vercel site. No custom domain is required or connected. Keep `preview: true` until the operator approves public indexing. Do not change the Vercel production project or the `main` branch.
 
 ## Current deployment structure
 
@@ -16,7 +16,7 @@ This branch prepares `https://gauge-battle-migration-test.pages.dev/` as the pub
 1. In Cloudflare dashboard, select **Workers & Pages → Create application → Pages → Connect to Git** (labels may vary).
 2. Authorize access only to `wakawakataotao/strike-battle`.
 3. Select the repository.
-4. Set the Pages project's production branch to **cloudflare-migration** (not `main`). Its URL is `https://gauge-battle-migration-test.pages.dev/`; do not attach a custom domain.
+4. Create the separate `gaugebattle` Pages project. Set its production branch to **cloudflare-migration** (not `main`). Its intended URL is `https://gaugebattle.pages.dev/`; confirm availability in the Cloudflare dashboard and do not attach a custom domain.
 5. Framework preset: **None**.
 6. Build command: `node scripts/build-pages.js`.
 7. Build output directory: `dist`.
@@ -34,7 +34,7 @@ Official docs: https://developers.cloudflare.com/pages/get-started/git-integrati
 - `localStorage` records do **not** automatically transfer between Vercel and Cloudflare/custom domain due to browser origin isolation. Plan a user notice, if important.
 - In the draft, `site.config.js` sets `preview: true` (so search engines receive `noindex`). Keep it enabled until the operator explicitly approves indexing. It does not restrict access to anyone who knows the URL.
 - The migration draft discloses Cloudflare Pages hosting and does not claim Google Analytics is installed. Compare these disclosures with actual network requests and the deployed Cloudflare settings before public launch.
-- The canonical URLs, generated robots/sitemap, and `site.config.js` all use `https://gauge-battle-migration-test.pages.dev/`.
+- The canonical URLs, generated robots/sitemap, and `site.config.js` all use `https://gaugebattle.pages.dev/`. The existing test project may also redeploy from this branch and then point its canonical URLs to the new project; retain it until the new site is verified.
 - The game image loader no longer waits indefinitely for optional `Image.decode()` after `onload`; speed, scoring, effects and appearance are unchanged.
 - Verify operator/contact details and consent requirements before displaying live AdSense ads.
 
@@ -43,7 +43,7 @@ Official docs: https://developers.cloudflare.com/pages/get-started/git-integrati
 1. Verify the operator name, contact email, disclosure statement, effective/revised dates, and the terms/privacy text with the operator and a qualified reviewer as needed.
 2. Run `node scripts/build-pages.js`, `node scripts/test-how-to.js`, and `node scripts/check-publish.js`. The last command intentionally warns while `preview: true`.
 3. Confirm the Pages URL in AdSense's Sites list and its approval/ads.txt status. A correct tag does not guarantee ad delivery. Confirm consent settings for the intended audience; do not add Google Analytics unless it is separately requested and disclosed.
-4. After the operator explicitly approves public indexing, change only `site.config.js` to `preview: false`, rebuild, run `node scripts/check-publish.js`, inspect the generated `dist/robots.txt`, `dist/sitemap.xml`, and canonical URLs, then commit to `cloudflare-migration`. The existing Pages project will redeploy automatically.
+4. After the operator explicitly approves public indexing, change only `site.config.js` to `preview: false`, rebuild, run `node scripts/check-publish.js`, inspect the generated `dist/robots.txt`, `dist/sitemap.xml`, and canonical URLs, then commit to `cloudflare-migration`. Both Pages projects connected to this branch may redeploy automatically; verify the new project first.
 5. Recheck the live Pages URL on PC and phone before announcing it. The Vercel site and `main` remain unchanged; moving users or retiring Vercel is a separate decision. Browser localStorage records do not move between origins.
 
 Cloudflare documentation: https://developers.cloudflare.com/pages/configuration/build-configuration/ and https://developers.cloudflare.com/pages/configuration/serving-pages/
