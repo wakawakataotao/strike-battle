@@ -16,10 +16,11 @@ module.exports = {
       id: 'hosting',
       name: 'Cloudflare Pages', provider: 'Cloudflare, Inc.',
       destination: 'Cloudflare, Inc.（Cloudflare Pages のホスティング基盤）',
-      data: 'IPアドレス、リクエスト日時、アクセス先、端末・ブラウザ情報などのアクセスログ',
+      data: 'IPアドレス、リクエスト日時、アクセス先、端末・ブラウザ情報などのアクセスログ。セキュリティ機能が作動する場合はCookie等の識別子',
       purpose: 'サイトの配信、運用、セキュリティ確保',
       privacyUrl: 'https://www.cloudflare.com/privacypolicy/',
-      usesCookies: false,
+      usesCookies: true,
+      cookieUsage: 'セキュリティ機能が作動する場合に使用',
       hosts: [],
       codeMarkers: []
     },
