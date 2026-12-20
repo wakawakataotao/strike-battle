@@ -2,7 +2,7 @@
 // Keep preview enabled until the operator approves public indexing.
 module.exports = {
   serviceName: 'GAUGE BATTLE',
-  officialDomain: 'https://gauge-battle-migration-test.pages.dev',
+  officialDomain: 'https://gaugebattle.pages.dev',
   preview: true,
   previewRobots: 'noindex, nofollow',
   operatorName: 'GAUGE BATTLE 運営事務局',
