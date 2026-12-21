@@ -1,9 +1,9 @@
 // Single source for text shown on the site's informational pages.
-// Keep preview enabled until the operator approves public indexing.
+// Public indexing is enabled for the official Cloudflare Pages URL.
 module.exports = {
   serviceName: 'GAUGE BATTLE',
   officialDomain: 'https://gaugebattle.pages.dev',
-  preview: true,
+  preview: false,
   previewRobots: 'noindex, nofollow',
   operatorName: 'GAUGE BATTLE 運営事務局',
   disclosure: '運営者の氏名・住所は、お問い合わせいただいた場合、遅滞なく回答します。',
