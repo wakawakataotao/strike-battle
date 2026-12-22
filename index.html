@@ -7,10 +7,10 @@
     <meta name="description" content="黄色いゲージを98%以上で止めて、龍の炎を解き放つタイミングゲーム。">
     <title>GAUGE BATTLE</title>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1084004585723094" crossorigin="anonymous"></script>
-    <link rel="preload" href="assets/emerald-dragon.png" as="image" fetchpriority="high">
+    <link rel="preload" href="assets/emerald-dragon.png?v=20261222-stage-score" as="image" fetchpriority="high">
     <link rel="preload" href="assets/fire-warm-01.png" as="image">
     <link rel="preload" href="assets/fire-blue-05.png" as="image">
-    <link rel="stylesheet" href="styles.css?v=20261218-panel-title-4">
+    <link rel="stylesheet" href="styles.css?v=20261222-stage-score">
     <link rel="stylesheet" href="site-pages.css?v=20261218-cloudflare-ad-clip-1">
   </head>
   <body>
@@ -21,6 +21,7 @@
             <canvas id="gameCanvas" width="1254" height="1254" aria-label="エメラルドドラゴンとタイミングゲージ">
               お使いのブラウザはキャンバス表示に対応していません。
             </canvas>
+            <strong class="stage-score" id="stageScore" aria-hidden="true">--%</strong>
 
             <div class="hud-left-controls">
               <button class="hud-button skin-button" id="skinButton" type="button" aria-expanded="false" aria-controls="skinPanel">
@@ -151,6 +152,6 @@
     <p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
     <audio id="warmFireSound" preload="auto" src="assets/fire-warm-dragon-breath.wav?v=raw-cut-20261212" hidden></audio>
     <audio id="blueFireSound" preload="auto" src="assets/fire-blue-dragon-breath.wav?v=raw-cut-20261212" hidden></audio>
-    <script src="game.js?v=20261218-image-load-2"></script>
+    <script src="game.js?v=20261222-stage-score"></script>
   </body>
 </html>

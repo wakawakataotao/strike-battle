@@ -78,6 +78,7 @@ const help = getElement('#howToButton');
 const dialog = getElement('#howToDialog');
 const action = getElement('#actionButton');
 const canvas = getElement('#gameCanvas');
+const stageScore = getElement('#stageScore');
 state.soundOn = false;
 
 for (const phase of ['loading', 'error', 'running']) {
@@ -113,6 +114,7 @@ for (const speed of ['760', '620', '500', '380', '267', 'random']) {
   for (const visibleLevel of [0, 0.27, 0.9749, 0.975, 0.984, 0.9949, 0.995, 1]) {
     now += 4000;
     startRound();
+    assert.equal(stageScore.textContent, '--%', 'Stage score resets when a round starts');
     assert.equal(help.disabled, true);
     help.dispatch('click');
     assert.equal(dialog.open, false, 'Even a stale click during play is ignored');
@@ -122,6 +124,7 @@ for (const speed of ['760', '620', '500', '380', '267', 'random']) {
     handlePrimaryAction(now);
     assert.equal(state.stoppedLevel, visibleLevel, 'STOP must freeze the displayed frame');
     assert.equal(state.score, scoreForLevel(visibleLevel));
+    assert.equal(stageScore.textContent, state.score >= 98 ? 'PERFECT' : `${state.score}%`);
     assert.equal(canvas.dataset.stopRequestedLevel, visibleLevel.toFixed(8));
     assert.equal(canvas.dataset.renderedLevel, visibleLevel.toFixed(8));
     assert.equal(help.disabled, false);
@@ -135,12 +138,14 @@ startRound();
 now += 3000;
 gameLoop(now);
 assert.equal(state.score, 0, 'Timeout remains MISS / 0%');
+assert.equal(stageScore.textContent, '0%', 'Timeout shows 0% over the stage');
 assert.equal(help.disabled, false, 'Help returns after timeout');
 now += 4000;
 startRound();
 document.hidden = true;
 document.dispatch('visibilitychange');
 assert.equal(state.phase, 'ready');
+assert.equal(stageScore.textContent, '--%', 'Interrupted round clears the stage score');
 assert.equal(help.disabled, false, 'Help returns when interrupted round is reset');
 // An image whose optional decode() never resolves must not hold the game in LOADING.
 context.Image = class {

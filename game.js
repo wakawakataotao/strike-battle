@@ -22,7 +22,7 @@
       number: "01",
       name: "Emerald Dragon",
       subtitle: "ORIGINAL",
-      image: "assets/emerald-dragon.png",
+      image: "assets/emerald-dragon.png?v=20261222-stage-score",
       mouth: { x: 527, y: 365 },
       eye: { x: 620, y: 307 },
       meter: {
@@ -52,6 +52,7 @@
   const countdown = document.querySelector("#countdown");
   const levelChip = document.querySelector("#levelChip");
   const currentScore = document.querySelector("#currentScore");
+  const stageScore = document.querySelector("#stageScore");
   const scoreMessage = document.querySelector("#scoreMessage");
   const scoreCard = document.querySelector(".score-card");
   const perfectCount = document.querySelector("#perfectCount");
@@ -715,6 +716,7 @@
     statusText.textContent = "RUNNING";
     countdown.textContent = "3";
     currentScore.innerHTML = "--<small>%</small>";
+    stageScore.textContent = "--%";
     scoreMessage.textContent = "STOP THE GAUGE";
     scoreCard.classList.remove("is-fire", "is-blue", "is-perfect");
     actionButton.textContent = "STOP";
@@ -782,6 +784,7 @@
     howToButton.disabled = false;
     countdown.textContent = timedOut ? "0" : String(clamp(3 - Math.floor(elapsed / 1000), 1, 3));
     currentScore.innerHTML = success ? "PERFECT" : `${state.score}<small>%</small>`;
+    stageScore.textContent = success ? "PERFECT" : `${state.score}%`;
     actionButton.textContent = "RETRY";
     actionButton.classList.remove("is-running");
     speedSelect.disabled = false;
@@ -994,6 +997,7 @@
       countdown.textContent = "3";
       statusEyebrow.textContent = "TIMING CHALLENGE";
       statusText.textContent = "READY";
+      stageScore.textContent = "--%";
       playHint.textContent = "画面に戻りました。STARTで再開してください。";
       render();
     }
