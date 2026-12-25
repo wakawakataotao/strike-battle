@@ -26,7 +26,7 @@ class Element {
     };
     this.open = false;
     this.disabled = false;
-    this.value = '760';
+    this.value = '1000';
     this.width = this.height = 1254;
   }
   addEventListener(type, handler) {
@@ -109,11 +109,12 @@ assert.equal(dialog.open, false, 'X closes the help');
 assert.equal(state.phase, 'ready');
 
 let stopCases = 0;
-for (const speed of ['760', '620', '530', '400', '267', 'random']) {
+for (const speed of ['1000', '530', '400', '267', 'random']) {
   getElement('#speedSelect').value = speed;
   for (const visibleLevel of [0, 0.27, 0.9749, 0.975, 0.984, 0.9949, 0.995, 1]) {
     now += 4000;
     startRound();
+    if (speed !== 'random') assert.equal(state.cycleMs, Number(speed), 'Selected level keeps its cycle');
     assert.equal(stageScore.textContent, '--%', 'Stage score resets when a round starts');
     assert.equal(help.disabled, true);
     help.dispatch('click');

@@ -8,11 +8,10 @@
   const SOUND_KEY = "emerald-dragon-gauge-sound";
 
   const SPEEDS = {
-    "760": { label: "LV.1", cycle: 760 },
-    "620": { label: "LV.2", cycle: 620 },
-    "530": { label: "LV.3", cycle: 530 },
-    "400": { label: "LV.4", cycle: 400 },
-    "267": { label: "LV.5", cycle: 267 },
+    "1000": { label: "LV.1", cycle: 1000 },
+    "530": { label: "LV.2", cycle: 530 },
+    "400": { label: "LV.3", cycle: 400 },
+    "267": { label: "LV.4", cycle: 267 },
     random: { label: "LV.R", cycle: null },
   };
 
@@ -82,7 +81,7 @@
   const state = {
     phase: "loading",
     startedAt: 0,
-    cycleMs: 760,
+    cycleMs: 1000,
     level: 0,
     lastRenderedLevel: 0,
     stoppedLevel: 0,
@@ -228,13 +227,13 @@
   }
 
   function resolveCycle() {
-    const selected = SPEEDS[speedSelect.value] || SPEEDS["760"];
+    const selected = SPEEDS[speedSelect.value] || SPEEDS["1000"];
     if (selected.cycle) return selected.cycle;
     return 267 + Math.random() * 493;
   }
 
   function updateLevelChip() {
-    levelChip.textContent = (SPEEDS[speedSelect.value] || SPEEDS["760"]).label;
+    levelChip.textContent = (SPEEDS[speedSelect.value] || SPEEDS["1000"]).label;
   }
 
   function getEventTime(event) {
@@ -1045,7 +1044,7 @@
       if (previewEffect === "warm" || previewEffect === "blue") {
         const target = previewEffect === "blue" ? 1 : 0.985;
         state.phase = "running";
-        state.cycleMs = 760;
+        state.cycleMs = 1000;
         state.startedAt = performance.now() - (target * state.cycleMs) / 2;
         finishRound(performance.now(), false);
       }
