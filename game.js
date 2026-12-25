@@ -10,8 +10,8 @@
   const SPEEDS = {
     "760": { label: "LV.1", cycle: 760 },
     "620": { label: "LV.2", cycle: 620 },
-    "500": { label: "LV.3", cycle: 500 },
-    "380": { label: "LV.4", cycle: 380 },
+    "530": { label: "LV.3", cycle: 530 },
+    "400": { label: "LV.4", cycle: 400 },
     "267": { label: "LV.5", cycle: 267 },
     random: { label: "LV.R", cycle: null },
   };

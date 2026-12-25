@@ -109,7 +109,7 @@ assert.equal(dialog.open, false, 'X closes the help');
 assert.equal(state.phase, 'ready');
 
 let stopCases = 0;
-for (const speed of ['760', '620', '500', '380', '267', 'random']) {
+for (const speed of ['760', '620', '530', '400', '267', 'random']) {
   getElement('#speedSelect').value = speed;
   for (const visibleLevel of [0, 0.27, 0.9749, 0.975, 0.984, 0.9949, 0.995, 1]) {
     now += 4000;
