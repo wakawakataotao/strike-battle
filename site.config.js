@@ -9,8 +9,9 @@ module.exports = {
   disclosure: '運営者の氏名・住所は、お問い合わせいただいた場合、遅滞なく回答します。',
   contactEmail: 'gaugebattle@gmail.com',
   copyright: '© 2026 GAUGE BATTLE. All rights reserved.',
-  terms: { effectiveDate: '2026年12月15日', revisedDate: '2026年12月15日' },
-  privacy: { effectiveDate: '2026年12月15日', revisedDate: '2026年12月15日' },
+  terms: { effectiveDate: '2026年12月15日', revisedDate: '2026年12月26日' },
+  privacy: { effectiveDate: '2026年12月15日', revisedDate: '2026年12月26日' },
+  contact: { revisedDate: '2026年12月26日' },
   services: [
     {
       id: 'hosting',
@@ -22,6 +23,17 @@ module.exports = {
       usesCookies: true,
       cookieUsage: 'セキュリティ機能が作動する場合に使用',
       hosts: [],
+      codeMarkers: []
+    },
+    {
+      id: 'webAnalytics',
+      name: 'Cloudflare Web Analytics', provider: 'Cloudflare, Inc.',
+      destination: 'Cloudflare, Inc.（cloudflareinsights.com 等）',
+      data: '閲覧ページのURL、参照元、ブラウザ・端末情報、表示速度などの性能情報',
+      purpose: '利用状況の分析、表示性能の改善',
+      privacyUrl: 'https://www.cloudflare.com/privacypolicy/',
+      usesCookies: false,
+      hosts: ['static.cloudflareinsights.com'],
       codeMarkers: []
     },
     {
