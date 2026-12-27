@@ -18,10 +18,10 @@ const gamePage = read('index.html');
 try {
   if (new URL(config.officialDomain).protocol !== 'https:') warnings.push('正式URLは HTTPS にしてください。');
 } catch { warnings.push('正式URLの形式が不正です。'); }
-const publisherId = gamePage.match(/data-ad-client="ca-pub-(\d+)"/)?.[1];
+const publisherId = gamePage.match(/<script\b[^>]*\bsrc="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-(\d+)"/i)?.[1];
 const adsLine = publisherId && `google.com, pub-${publisherId}, DIRECT, f08c47fec0942fa0`;
 if (!adsLine || !fs.existsSync(path.join(root, 'ads.txt')) || !read('ads.txt').split(/\r?\n/).includes(adsLine)) {
-  warnings.push('ads.txt にゲームページの AdSense パブリッシャーIDと一致する行がありません。');
+  warnings.push('ads.txt に head の AdSense 審査用スクリプトのパブリッシャーIDと一致する行がありません。');
 }
 for (const service of config.services) {
   if (!service.name || !service.provider || !service.destination || !service.data || !service.purpose || !service.privacyUrl || typeof service.usesCookies !== 'boolean') {
